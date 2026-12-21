@@ -1,44 +1,17 @@
-# Waraq
-der
-package com.waraq.reader;
+# وَرَق
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.content.Intent;
-import android.net.Uri;
-import android.webkit.*;
-import android.widget.Toast;
+## تنزيل التطبيق كملف APK
 
-public class MainActivity extends Activity {
-    private WebView web;
-    private static final int PICK_FILE = 41;
-    private ValueCallback<Uri[]> uploadCallback;
-    @Override public void onCreate(Bundle state) {
-        super.onCreate(state);
-        web = new WebView(this);
-        setContentView(web);
-        WebSettings s = web.getSettings();
-        s.setJavaScriptEnabled(true);
-        s.setDomStorageEnabled(true);
-        s.setAllowFileAccess(true);
-        s.setAllowContentAccess(true);
-        web.setWebChromeClient(new WebChromeClient() {
-            @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
-                uploadCallback = callback;
-                Intent intent = params.createIntent();
-                try { startActivityForResult(intent, PICK_FILE); }
-                catch (Exception e) { uploadCallback = null; Toast.makeText(MainActivity.this, "تعذر فتح الملفات", Toast.LENGTH_SHORT).show(); return false; }
-                return true;
-            }
-        });
-        web.loadUrl("file:///android_asset/index.html");
-    }
-    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == PICK_FILE && uploadCallback != null) {
-            Uri[] results = (resultCode == RESULT_OK && data != null && data.getData() != null) ? new Uri[]{data.getData()} : null;
-            uploadCallback.onReceiveValue(results); uploadCallback = null;
-        }
-    }
-    @Override public void onBackPressed() { if (web != null && web.canGoBack()) web.goBack(); else super.onBackPressed(); }
-}
+يمكن إنشاء ملف APK وتنزيله من الهاتف بهذه الخطوات:
+
+1. افتح تبويب **Actions** في هذا المستودع.
+2. اختر **Build WARAQ APK** ثم اضغط **Run workflow**.
+3. انتظر حتى يكتمل البناء بنجاح، ثم افتح نتيجة التشغيل.
+4. من قسم **Artifacts** اضغط **WARAQ-APK** لتنزيل الملف المضغوط.
+5. فك ضغط الملف على هاتفك، ثم افتح `app-debug.apk` لتثبيت التطبيق.
+
+قد يطلب Android السماح بتثبيت التطبيقات من المصدر الذي نزّلت منه الملف.
+
+## عن المشروع
+
+تطبيق أندرويد أولي للقراءة. فتح ملفات PDF يعتمد على عارض WebView في الهاتف. ميزات EPUB وDOCX وOCR للكتب المصورة غير مفعّلة في هذه النسخة.
